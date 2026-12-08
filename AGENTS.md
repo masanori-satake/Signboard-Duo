@@ -11,7 +11,7 @@
 
 ※例外：`.vscode/`, `.github/`, `scripts/`, `.gitignore` 等のVSIXパッケージ外の開発用設定・ドキュメントのみの更新は昇格不要。
 
-`package.json` の `version` と `CHANGELOG.md`（`## [X.Y.Z] - YYYY-MM-DD` 見出し、英語の箇条書きの後に日本語の要約、Keep a Changelog 式）を揃えること。
+`package.json` の `version` と `CHANGELOG.md`（題名 `# Changelog`、`## [X.Y.Z] - YYYY-MM-DD` 見出しの下に `### English` の箇条書き→`### 日本語` の箇条書き、というシリーズ標準形。過去エントリは書き換えない）を揃えること。版上げは `npm run update-version -- X.Y.Z` を使う。
 
 ## 🔒 設計原則（Duo の約束）
 
@@ -49,4 +49,4 @@ npm run package      # VSIX 生成（vsce）
 
 - 言語はバニラ JavaScript（CommonJS）。ビルドなしで `src/extension.js` がそのまま動く。
 - `src/model.js` と `src/feedparse.js` は `vscode` に依存させない（単体テスト可能に保つ）。
-- README / CHANGELOG の体裁は Solo シリーズ共通の型に従う（英語→日本語）。
+- README / CHANGELOG の体裁はシリーズ共通の型に従う（CHANGELOG は `### English` → `### 日本語` の標準形）。

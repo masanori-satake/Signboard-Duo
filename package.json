@@ -494,7 +494,10 @@
     "package": "vsce package",
     "test": "node --test",
     "check-version": "node scripts/check-version.js",
-    "check-version-bump": "node scripts/check-version.js --check-bump"
+    "check-version-bump": "node scripts/check-version.js --check-bump",
+    "update-version": "node scripts/update-version.js",
+    "check-readme-anchors": "node scripts/check-readme-anchors.js",
+    "lint": "npm run check-readme-anchors"
   },
-  "version": "1.19.1"
+  "version": "1.19.2"
 }
