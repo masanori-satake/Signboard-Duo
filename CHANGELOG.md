@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.19.3] - 2026-12-08
+
+### English
+
+- Title-bar buttons reordered to the series policy (least-used on the left, most-used on the right), keeping related buttons together: add feed, edit feed, theme, mode, auto-rotation, previous, next, refresh.
+
+### 日本語
+
+- タイトルバーボタンをシリーズ方針（左端が最少使用、右ほど頻繁）に合わせて並び替えました。同一カテゴリは隣接を維持し、フィード追加、フィード編集、テーマ切替、モード切替、自動巡回、前の番線、次の番線、更新の順です。
+
 ## [1.19.2] - 2026-12-08
 
 ### English
