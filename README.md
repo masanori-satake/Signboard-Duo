@@ -1,6 +1,6 @@
 # Signboard-Duo
 
-[![Version](https://img.shields.io/badge/version-v1.19.3-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.20.0-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.signboard-duo.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.signboard-duo)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/signboard-duo?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/signboard-duo)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/Signboard-Duo)](https://github.com/masanori-satake/Signboard-Duo/releases)
@@ -125,7 +125,7 @@ For VSCodium, Gitpod, Eclipse Theia, or environments configured with Open VSX:
 Open the **Explorer** and expand the **Signboard-Duo** section. With no feeds configured yet, a guidance platform explains what to do.
 
 #### 2. Add feeds
-Add feeds to `signboardDuo.feeds` in your **user** `settings.json` — the [Starter Feeds](#en-starter-feeds) below are copy-paste ready. The board starts moving on the next poll (or run **Signboard-Duo: Refresh Feeds Now**). Feeds are read from user settings only: a workspace's `.vscode/settings.json` is ignored, so a project you open cannot add feeds — or borrow a stored token by reusing a feed's `id`.
+Add feeds to `signboardduo.feeds` in your **user** `settings.json` — the [Starter Feeds](#en-starter-feeds) below are copy-paste ready. The board starts moving on the next poll (or run **Signboard-Duo: Refresh Feeds Now**). Feeds are read from user settings only: a workspace's `.vscode/settings.json` is ignored, so a project you open cannot add feeds — or borrow a stored token by reusing a feed's `id`.
 
 #### 3. Switch the board and the theme
 - The **rightmost title-bar button** rotates flap → LED → stock board; its glyph always shows the current board.
@@ -149,14 +149,14 @@ Drag the **Signboard-Duo** section header to the secondary side bar (right side)
 A mix for English readers: link culture, world news, and tech press. Copy the whole block into your `settings.json`.
 
 ```jsonc
-"signboardDuo.feeds": [
+"signboardduo.feeds": [
   { "id": "hacker-news", "name": "Hacker News", "url": "https://news.ycombinator.com/rss", "maxItems": 5, "keepHours": 12 },
   { "id": "bbc-news", "name": "BBC News", "url": "https://feeds.bbci.co.uk/news/rss.xml", "maxItems": 5, "keepHours": 12 },
   { "id": "the-verge", "name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "maxItems": 5, "keepHours": 24 },
   { "id": "github-blog", "name": "GitHub Blog", "url": "https://github.blog/feed/", "maxItems": 4, "keepHours": 48 },
   { "id": "vscode-releases", "name": "VS Code Releases", "url": "https://github.com/microsoft/vscode/releases.atom", "maxItems": 4, "keepHours": 72 }
 ],
-"signboardDuo.pollMinutes": 15
+"signboardduo.pollMinutes": 15
 ```
 
 #### Stock quotes
@@ -198,23 +198,23 @@ Many sites publish RSS/Atom feeds without making a fuss about them. A few ways t
 
 | Command Name | Command ID | Description |
 | :--- | :--- | :--- |
-| **Show Flap Board** | `signboardDuo.showFlap` | Switch the board to the split-flap style |
-| **Show LED Board** | `signboardDuo.showLed` | Switch the board to the LED style |
-| **Show Stock Board** | `signboardDuo.showStock` | Switch the board to the stock style |
-| **Switch Board Style** | `signboardDuo.cycleMode` | Rotate flap → LED → stock (the title-bar button) |
-| **Switch Colour Theme** | `signboardDuo.cycleTheme` | Cycle Duo Green / Lime / Ice |
-| **Refresh Feeds Now** | `signboardDuo.refresh` | Fetch all feeds immediately |
-| **Previous Platform** | `signboardDuo.prevPlatform` | Move to the previous feed's platform |
-| **Next Platform** | `signboardDuo.nextPlatform` | Move to the next feed's platform |
-| **Start Auto-Rotation** | `signboardDuo.startRotation` | Resume cycling through the feeds that opted in |
-| **Stop Auto-Rotation** | `signboardDuo.stopRotation` | Stay on the current platform (pauses rotation and jumps) |
-| **Set Feed Token** | `signboardDuo.setToken` | Store a feed's token in SecretStorage |
-| **Delete Feed Token** | `signboardDuo.deleteToken` | Remove a feed's stored token |
-| **Show Stored Tokens** | `signboardDuo.listTokens` | List the feeds that have a stored token (values are never shown) |
-| **Delete Unlinked Tokens** | `signboardDuo.deleteOrphanTokens` | Remove tokens whose feed is no longer in the settings |
-| **Delete All Tokens** | `signboardDuo.deleteAllTokens` | Remove every stored token at once |
-| **Add Feed** | `signboardDuo.addCiPlatform` | Set up a feed in a one-screen form — Bamboo / GitHub Actions (target, branch scope, news items) or a plain RSS feed (URL, kind, auth). No JSON editing, and the form survives trips to the browser. Also a **+** button on the board title bar |
-| **Edit Feed** | `signboardDuo.editInterests` | Edit the feed currently on the board in the same form — CI feeds (target, news items) and RSS feeds (URL, kind, auth, counts) alike. The title-bar button appears while a feed is displayed; from the Command Palette you pick the feed first. The form also carries the feed's **Delete** button (with a confirmation), a **position** selector for reordering, the auto-rotation opt-out, and a button to delete the stored token in place |
+| **Show Flap Board** | `signboardduo.showFlap` | Switch the board to the split-flap style |
+| **Show LED Board** | `signboardduo.showLed` | Switch the board to the LED style |
+| **Show Stock Board** | `signboardduo.showStock` | Switch the board to the stock style |
+| **Switch Board Style** | `signboardduo.cycleMode` | Rotate flap → LED → stock (the title-bar button) |
+| **Switch Colour Theme** | `signboardduo.cycleTheme` | Cycle Duo Green / Lime / Ice |
+| **Refresh Feeds Now** | `signboardduo.refresh` | Fetch all feeds immediately |
+| **Previous Platform** | `signboardduo.prevPlatform` | Move to the previous feed's platform |
+| **Next Platform** | `signboardduo.nextPlatform` | Move to the next feed's platform |
+| **Start Auto-Rotation** | `signboardduo.startRotation` | Resume cycling through the feeds that opted in |
+| **Stop Auto-Rotation** | `signboardduo.stopRotation` | Stay on the current platform (pauses rotation and jumps) |
+| **Set Feed Token** | `signboardduo.setToken` | Store a feed's token in SecretStorage |
+| **Delete Feed Token** | `signboardduo.deleteToken` | Remove a feed's stored token |
+| **Show Stored Tokens** | `signboardduo.listTokens` | List the feeds that have a stored token (values are never shown) |
+| **Delete Unlinked Tokens** | `signboardduo.deleteOrphanTokens` | Remove tokens whose feed is no longer in the settings |
+| **Delete All Tokens** | `signboardduo.deleteAllTokens` | Remove every stored token at once |
+| **Add Feed** | `signboardduo.addCiPlatform` | Set up a feed in a one-screen form — Bamboo / GitHub Actions (target, branch scope, news items) or a plain RSS feed (URL, kind, auth). No JSON editing, and the form survives trips to the browser. Also a **+** button on the board title bar |
+| **Edit Feed** | `signboardduo.editInterests` | Edit the feed currently on the board in the same form — CI feeds (target, news items) and RSS feeds (URL, kind, auth, counts) alike. The title-bar button appears while a feed is displayed; from the Command Palette you pick the feed first. The form also carries the feed's **Delete** button (with a confirmation), a **position** selector for reordering, the auto-rotation opt-out, and a button to delete the stored token in place |
 
 ---
 
@@ -223,17 +223,17 @@ Many sites publish RSS/Atom feeds without making a fuss about them. A few ways t
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| `signboardDuo.feeds` | `[]` | Feeds shown as platforms (up to 20). Each feed: `id`, `name`, `url`, `kind` (`generic` / `ci` / `status` / `jma` / `stock`), `enabled`, `rotate` (auto-rotation opt-out), `maxItems`, `keepHours`, `auth` (type only) |
-| `signboardDuo.pollMinutes` | `15` | Feed polling interval in minutes (minimum 5) |
-| `signboardDuo.mode` | `flap` | Board style: `flap` / `led` / `stock`, or `auto` (flap below 540px, LED at 540px and wider) |
-| `signboardDuo.scrollLongText` | `true` | Scroll (LED) or flip through (flap) long titles instead of truncating them |
-| `signboardDuo.ledPitch` | `3` | LED dot pitch in px |
-| `signboardDuo.ledHole` | `38` | LED hole size, as a percentage of the dot pitch |
-| `signboardDuo.ledGlow` | `true` | Add a soft glow behind the LED board's letters |
+| `signboardduo.feeds` | `[]` | Feeds shown as platforms (up to 20). Each feed: `id`, `name`, `url`, `kind` (`generic` / `ci` / `status` / `jma` / `stock`), `enabled`, `rotate` (auto-rotation opt-out), `maxItems`, `keepHours`, `auth` (type only) |
+| `signboardduo.pollMinutes` | `15` | Feed polling interval in minutes (minimum 5) |
+| `signboardduo.mode` | `flap` | Board style: `flap` / `led` / `stock`, or `auto` (flap below 540px, LED at 540px and wider) |
+| `signboardduo.scrollLongText` | `true` | Scroll (LED) or flip through (flap) long titles instead of truncating them |
+| `signboardduo.ledPitch` | `3` | LED dot pitch in px |
+| `signboardduo.ledHole` | `38` | LED hole size, as a percentage of the dot pitch |
+| `signboardduo.ledGlow` | `true` | Add a soft glow behind the LED board's letters |
 
 Settings can be changed via VS Code Settings (`Ctrl+,` / `Cmd+,`).
 
-Each entry in `signboardDuo.feeds` accepts these fields:
+Each entry in `signboardduo.feeds` accepts these fields:
 
 | Field | Default | Description |
 | :--- | :--- | :--- |
@@ -534,7 +534,7 @@ VSCodium、Gitpod、Eclipse Theia など、Open VSX を使う環境向けです�
 **エクスプローラー** を開き、**Signboard-Duo** セクションを展開します。フィード未設定の間は、案内用の番線が表示されます。
 
 #### 2. フィードを追加する
-**ユーザー設定**の `settings.json` の `signboardDuo.feeds` にフィードを追加します。下の[スターターフィード](#ja-starter-feeds)はそのままコピペできます。次の取得タイミングで盤面が動き出します（**Signboard-Duo: フィードを今すぐ更新** ですぐ取得もできます）。フィードはユーザー設定からのみ読みます。ワークスペースの `.vscode/settings.json` は無視されるため、開いたプロジェクトがフィードを追加したり、フィードの `id` を再利用して保存済みトークンを流用したりすることはできません。
+**ユーザー設定**の `settings.json` の `signboardduo.feeds` にフィードを追加します。下の[スターターフィード](#ja-starter-feeds)はそのままコピペできます。次の取得タイミングで盤面が動き出します（**Signboard-Duo: フィードを今すぐ更新** ですぐ取得もできます）。フィードはユーザー設定からのみ読みます。ワークスペースの `.vscode/settings.json` は無視されるため、開いたプロジェクトがフィードを追加したり、フィードの `id` を再利用して保存済みトークンを流用したりすることはできません。
 
 #### 3. 盤面とテーマを切り替える
 - **タイトルバー右端のボタン** でフラップ → LED → 株価ボードとローテートします。グリフは常に現在の盤面を示します。
@@ -558,7 +558,7 @@ VSCodium、Gitpod、Eclipse Theia など、Open VSX を使う環境向けです�
 日本語圏のおすすめです。そのまま `settings.json` にコピペすれば、すぐに盤面が動き出します。
 
 ```jsonc
-"signboardDuo.feeds": [
+"signboardduo.feeds": [
   { "id": "nhk-top", "name": "NHK 主要", "url": "https://www.nhk.or.jp/rss/news/cat0.xml", "maxItems": 5, "keepHours": 12 },
   { "id": "itmedia-bursts", "name": "ITmedia 速報", "url": "https://rss.itmedia.co.jp/rss/1.0/news_bursts.xml", "maxItems": 5, "keepHours": 12 },
   { "id": "yahoo-topics", "name": "Yahoo!ニュース", "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml", "maxItems": 5, "keepHours": 12 },
@@ -566,7 +566,7 @@ VSCodium、Gitpod、Eclipse Theia など、Open VSX を使う環境向けです�
   { "id": "jma-extra", "name": "気象庁 随時", "url": "https://www.data.jma.go.jp/developer/xml/feed/extra.xml", "kind": "jma", "maxItems": 5, "keepHours": 24 },
   { "id": "msatake-culture", "name": "MSatake Culture", "url": "https://masanori-satake.github.io/Signboard-Feeds/culture.xml", "maxItems": 10, "keepHours": 48 }
 ],
-"signboardDuo.pollMinutes": 15
+"signboardduo.pollMinutes": 15
 ```
 
 #### テック系
@@ -574,7 +574,7 @@ VSCodium、Gitpod、Eclipse Theia など、Open VSX を使う環境向けです�
 技術記事だけを集めたセットです。上のスターターと入れ替えても、配列同士を混ぜても使えます。海外メディアは日本語版のフィードを選んでいます。
 
 ```jsonc
-"signboardDuo.feeds": [
+"signboardduo.feeds": [
   { "id": "zenn", "name": "Zenn トレンド", "url": "https://zenn.dev/feed", "maxItems": 5, "keepHours": 24 },
   { "id": "qiita-popular", "name": "Qiita 人気", "url": "https://qiita.com/popular-items/feed.atom", "maxItems": 5, "keepHours": 48 },
   { "id": "developersio", "name": "DevelopersIO", "url": "https://dev.classmethod.jp/feed/", "maxItems": 5, "keepHours": 24 },
@@ -625,23 +625,23 @@ VSCodium、Gitpod、Eclipse Theia など、Open VSX を使う環境向けです�
 
 | コマンド名 | コマンド ID | 説明 |
 | :--- | :--- | :--- |
-| **フラップ表示に切り替え** | `signboardDuo.showFlap` | 盤面をフラップ式に切り替える |
-| **LED表示に切り替え** | `signboardDuo.showLed` | 盤面を LED 式に切り替える |
-| **株価ボード表示に切り替え** | `signboardDuo.showStock` | 盤面を株価ボードに切り替える |
-| **盤面スタイルを切り替え** | `signboardDuo.cycleMode` | フラップ → LED → 株価ボードとローテートする（タイトルバーのボタン） |
-| **配色テーマを切り替え** | `signboardDuo.cycleTheme` | Duo Green / Lime / Ice を切り替える |
-| **フィードを今すぐ更新** | `signboardDuo.refresh` | 全フィードをすぐに取得する |
-| **前の番線へ** | `signboardDuo.prevPlatform` | 前のフィードの番線へ移動する |
-| **次の番線へ** | `signboardDuo.nextPlatform` | 次のフィードの番線へ移動する |
-| **自動巡回を開始** | `signboardDuo.startRotation` | 対象のフィードを巡回する |
-| **自動巡回を停止** | `signboardDuo.stopRotation` | 現在の番線にとどまる（自動送りとジャンプが止まる） |
-| **フィードのトークンを設定** | `signboardDuo.setToken` | フィードのトークンを SecretStorage に保存する |
-| **フィードのトークンを削除** | `signboardDuo.deleteToken` | 保存したトークンを削除する |
-| **トークンの保存状況** | `signboardDuo.listTokens` | トークンが保存されているフィードの一覧を見る（値そのものは表示しません） |
-| **紐づいていないトークンを削除** | `signboardDuo.deleteOrphanTokens` | 設定から消えたフィードのトークンだけを削除する |
-| **すべてのトークンを削除** | `signboardDuo.deleteAllTokens` | 保存したトークンを一括で削除する |
-| **フィードを追加** | `signboardDuo.addCiPlatform` | フィードを1画面のフォームで設定する。Bamboo / GitHub Actions（対象・ブランチの範囲・ニュース項目）にも、通常の RSS フィード（URL・kind・認証）にも対応。JSON の手編集は不要で、ブラウザへ行って戻っても入力は残る。盤面のタイトルバーの **+** ボタンからも開ける |
-| **フィードを編集** | `signboardDuo.editInterests` | 表示中のフィードを、追加時と同じフォームで編集する。CI フィード（対象・ニュース項目）も RSS フィード（URL・kind・認証・件数等）も同じ形で変更できる。タイトルバーのボタンはフィードの表示中に現れる。コマンドパレットからはフィードを選んで開く。フォーム内には、そのフィードの**削除**ボタン（確認付き）のほか、順番の変更、自動巡回の対象から外すチェック、保存済みトークンのその場での削除もできる |
+| **フラップ表示に切り替え** | `signboardduo.showFlap` | 盤面をフラップ式に切り替える |
+| **LED表示に切り替え** | `signboardduo.showLed` | 盤面を LED 式に切り替える |
+| **株価ボード表示に切り替え** | `signboardduo.showStock` | 盤面を株価ボードに切り替える |
+| **盤面スタイルを切り替え** | `signboardduo.cycleMode` | フラップ → LED → 株価ボードとローテートする（タイトルバーのボタン） |
+| **配色テーマを切り替え** | `signboardduo.cycleTheme` | Duo Green / Lime / Ice を切り替える |
+| **フィードを今すぐ更新** | `signboardduo.refresh` | 全フィードをすぐに取得する |
+| **前の番線へ** | `signboardduo.prevPlatform` | 前のフィードの番線へ移動する |
+| **次の番線へ** | `signboardduo.nextPlatform` | 次のフィードの番線へ移動する |
+| **自動巡回を開始** | `signboardduo.startRotation` | 対象のフィードを巡回する |
+| **自動巡回を停止** | `signboardduo.stopRotation` | 現在の番線にとどまる（自動送りとジャンプが止まる） |
+| **フィードのトークンを設定** | `signboardduo.setToken` | フィードのトークンを SecretStorage に保存する |
+| **フィードのトークンを削除** | `signboardduo.deleteToken` | 保存したトークンを削除する |
+| **トークンの保存状況** | `signboardduo.listTokens` | トークンが保存されているフィードの一覧を見る（値そのものは表示しません） |
+| **紐づいていないトークンを削除** | `signboardduo.deleteOrphanTokens` | 設定から消えたフィードのトークンだけを削除する |
+| **すべてのトークンを削除** | `signboardduo.deleteAllTokens` | 保存したトークンを一括で削除する |
+| **フィードを追加** | `signboardduo.addCiPlatform` | フィードを1画面のフォームで設定する。Bamboo / GitHub Actions（対象・ブランチの範囲・ニュース項目）にも、通常の RSS フィード（URL・kind・認証）にも対応。JSON の手編集は不要で、ブラウザへ行って戻っても入力は残る。盤面のタイトルバーの **+** ボタンからも開ける |
+| **フィードを編集** | `signboardduo.editInterests` | 表示中のフィードを、追加時と同じフォームで編集する。CI フィード（対象・ニュース項目）も RSS フィード（URL・kind・認証・件数等）も同じ形で変更できる。タイトルバーのボタンはフィードの表示中に現れる。コマンドパレットからはフィードを選んで開く。フォーム内には、そのフィードの**削除**ボタン（確認付き）のほか、順番の変更、自動巡回の対象から外すチェック、保存済みトークンのその場での削除もできる |
 
 ---
 
@@ -650,17 +650,17 @@ VSCodium、Gitpod、Eclipse Theia など、Open VSX を使う環境向けです�
 
 | 設定 | 既定値 | 説明 |
 | :--- | :--- | :--- |
-| `signboardDuo.feeds` | `[]` | 番線として表示するフィード（最大20件）。各フィードの項目は `id`、`name`、`url`、`kind`（`generic` / `ci` / `status` / `jma` / `stock`）、`enabled`、`rotate`（自動巡回の対象から外す）、`maxItems`、`keepHours`、`auth`（方式のみ） |
-| `signboardDuo.pollMinutes` | `15` | フィードの取得間隔（分、最小5） |
-| `signboardDuo.mode` | `flap` | 盤面スタイル：`flap` / `led` / `stock`、または `auto`（540px 未満はフラップ、540px 以上は LED） |
-| `signboardDuo.scrollLongText` | `true` | 長いタイトルを切り捨てず、LED ではスクロール、フラップでは区切りめくりで表示する |
-| `signboardDuo.ledPitch` | `3` | LED のドット間隔（px） |
-| `signboardDuo.ledHole` | `38` | LED の穴の大きさ（ドット間隔に対する％） |
-| `signboardDuo.ledGlow` | `true` | LED の文字の後ろに柔らかなグロー（にじみ）を付ける |
+| `signboardduo.feeds` | `[]` | 番線として表示するフィード（最大20件）。各フィードの項目は `id`、`name`、`url`、`kind`（`generic` / `ci` / `status` / `jma` / `stock`）、`enabled`、`rotate`（自動巡回の対象から外す）、`maxItems`、`keepHours`、`auth`（方式のみ） |
+| `signboardduo.pollMinutes` | `15` | フィードの取得間隔（分、最小5） |
+| `signboardduo.mode` | `flap` | 盤面スタイル：`flap` / `led` / `stock`、または `auto`（540px 未満はフラップ、540px 以上は LED） |
+| `signboardduo.scrollLongText` | `true` | 長いタイトルを切り捨てず、LED ではスクロール、フラップでは区切りめくりで表示する |
+| `signboardduo.ledPitch` | `3` | LED のドット間隔（px） |
+| `signboardduo.ledHole` | `38` | LED の穴の大きさ（ドット間隔に対する％） |
+| `signboardduo.ledGlow` | `true` | LED の文字の後ろに柔らかなグロー（にじみ）を付ける |
 
 設定は VS Code の設定画面（`Ctrl+,` / `Cmd+,`）から変更できます。
 
-`signboardDuo.feeds` の各要素には、次のフィールドが書けます。
+`signboardduo.feeds` の各要素には、次のフィールドが書けます。
 
 | フィールド | 既定値 | 説明 |
 | :--- | :--- | :--- |

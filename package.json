@@ -1,26 +1,26 @@
 {
   "activationEvents": [
-    "onView:signboardDuo.board",
-    "onCommand:signboardDuo.showLed",
-    "onCommand:signboardDuo.showFlap",
-    "onCommand:signboardDuo.setToken",
-    "onCommand:signboardDuo.deleteToken",
-    "onCommand:signboardDuo.listTokens",
-    "onCommand:signboardDuo.deleteOrphanTokens",
-    "onCommand:signboardDuo.deleteAllTokens",
-    "onCommand:signboardDuo.refresh",
-    "onCommand:signboardDuo.prevPlatform",
-    "onCommand:signboardDuo.nextPlatform",
-    "onCommand:signboardDuo.startRotation",
-    "onCommand:signboardDuo.stopRotation",
-    "onCommand:signboardDuo.cycleTheme",
-    "onCommand:signboardDuo.showStock",
-    "onCommand:signboardDuo.cycleMode",
-    "onCommand:signboardDuo.cycleModeFlap",
-    "onCommand:signboardDuo.cycleModeLed",
-    "onCommand:signboardDuo.cycleModeStock",
-    "onCommand:signboardDuo.addCiPlatform",
-    "onCommand:signboardDuo.editInterests"
+    "onView:signboardduo.board",
+    "onCommand:signboardduo.showLed",
+    "onCommand:signboardduo.showFlap",
+    "onCommand:signboardduo.setToken",
+    "onCommand:signboardduo.deleteToken",
+    "onCommand:signboardduo.listTokens",
+    "onCommand:signboardduo.deleteOrphanTokens",
+    "onCommand:signboardduo.deleteAllTokens",
+    "onCommand:signboardduo.refresh",
+    "onCommand:signboardduo.prevPlatform",
+    "onCommand:signboardduo.nextPlatform",
+    "onCommand:signboardduo.startRotation",
+    "onCommand:signboardduo.stopRotation",
+    "onCommand:signboardduo.cycleTheme",
+    "onCommand:signboardduo.showStock",
+    "onCommand:signboardduo.cycleMode",
+    "onCommand:signboardduo.cycleModeFlap",
+    "onCommand:signboardduo.cycleModeLed",
+    "onCommand:signboardduo.cycleModeStock",
+    "onCommand:signboardduo.addCiPlatform",
+    "onCommand:signboardduo.editInterests"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -44,13 +44,13 @@
   "contributes": {
     "commands": [
       {
-        "command": "signboardDuo.showLed",
+        "command": "signboardduo.showLed",
         "category": "Signboard-Duo",
         "icon": "$(dashboard)",
         "title": "%command.showLed.title%"
       },
       {
-        "command": "signboardDuo.showFlap",
+        "command": "signboardduo.showFlap",
         "category": "Signboard-Duo",
         "icon": {
           "dark": "media/flight-dark.svg",
@@ -59,92 +59,92 @@
         "title": "%command.showFlap.title%"
       },
       {
-        "command": "signboardDuo.setToken",
+        "command": "signboardduo.setToken",
         "category": "Signboard-Duo",
         "title": "%command.setToken.title%"
       },
       {
-        "command": "signboardDuo.deleteToken",
+        "command": "signboardduo.deleteToken",
         "category": "Signboard-Duo",
         "title": "%command.deleteToken.title%"
       },
       {
-        "command": "signboardDuo.listTokens",
+        "command": "signboardduo.listTokens",
         "category": "Signboard-Duo",
         "title": "%command.listTokens.title%"
       },
       {
-        "command": "signboardDuo.deleteOrphanTokens",
+        "command": "signboardduo.deleteOrphanTokens",
         "category": "Signboard-Duo",
         "title": "%command.deleteOrphanTokens.title%"
       },
       {
-        "command": "signboardDuo.deleteAllTokens",
+        "command": "signboardduo.deleteAllTokens",
         "category": "Signboard-Duo",
         "title": "%command.deleteAllTokens.title%"
       },
       {
-        "command": "signboardDuo.refresh",
+        "command": "signboardduo.refresh",
         "category": "Signboard-Duo",
         "icon": "$(refresh)",
         "title": "%command.refresh.title%"
       },
       {
-        "command": "signboardDuo.prevPlatform",
+        "command": "signboardduo.prevPlatform",
         "category": "Signboard-Duo",
         "icon": "$(chevron-left)",
         "title": "%command.prevPlatform.title%"
       },
       {
-        "command": "signboardDuo.nextPlatform",
+        "command": "signboardduo.nextPlatform",
         "category": "Signboard-Duo",
         "icon": "$(chevron-right)",
         "title": "%command.nextPlatform.title%"
       },
       {
-        "command": "signboardDuo.startRotation",
+        "command": "signboardduo.startRotation",
         "title": "%command.startRotation.title%",
         "category": "Signboard-Duo",
         "icon": "$(play)"
       },
       {
-        "command": "signboardDuo.stopRotation",
+        "command": "signboardduo.stopRotation",
         "title": "%command.stopRotation.title%",
         "category": "Signboard-Duo",
         "icon": "$(debug-pause)"
       },
       {
-        "command": "signboardDuo.cycleTheme",
+        "command": "signboardduo.cycleTheme",
         "category": "Signboard-Duo",
         "title": "%command.cycleTheme.title%",
         "icon": "$(symbol-color)"
       },
       {
-        "command": "signboardDuo.showStock",
+        "command": "signboardduo.showStock",
         "category": "Signboard-Duo",
         "title": "%command.showStock.title%",
         "icon": "$(graph-line)"
       },
       {
-        "command": "signboardDuo.cycleMode",
+        "command": "signboardduo.cycleMode",
         "category": "Signboard-Duo",
         "title": "%command.cycleMode.title%",
         "icon": "$(layout)"
       },
       {
-        "command": "signboardDuo.cycleModeFlap",
+        "command": "signboardduo.cycleModeFlap",
         "category": "Signboard-Duo",
         "title": "%command.cycleModeFlap.title%",
         "icon": "$(dashboard)"
       },
       {
-        "command": "signboardDuo.cycleModeLed",
+        "command": "signboardduo.cycleModeLed",
         "category": "Signboard-Duo",
         "title": "%command.cycleModeLed.title%",
         "icon": "$(graph-line)"
       },
       {
-        "command": "signboardDuo.cycleModeStock",
+        "command": "signboardduo.cycleModeStock",
         "category": "Signboard-Duo",
         "title": "%command.cycleModeStock.title%",
         "icon": {
@@ -153,13 +153,13 @@
         }
       },
       {
-        "command": "signboardDuo.addCiPlatform",
+        "command": "signboardduo.addCiPlatform",
         "title": "%command.addCiPlatform%",
         "category": "Signboard-Duo",
         "icon": "$(add)"
       },
       {
-        "command": "signboardDuo.editInterests",
+        "command": "signboardduo.editInterests",
         "title": "%command.editInterests%",
         "category": "Signboard-Duo",
         "icon": "$(edit)"
@@ -167,7 +167,7 @@
     ],
     "configuration": {
       "properties": {
-        "signboardDuo.feeds": {
+        "signboardduo.feeds": {
           "default": [],
           "items": {
             "properties": {
@@ -328,26 +328,26 @@
           "type": "array",
           "description": "%config.feeds.description%"
         },
-        "signboardDuo.ledGlow": {
+        "signboardduo.ledGlow": {
           "default": true,
           "description": "%config.ledGlow.description%",
           "type": "boolean"
         },
-        "signboardDuo.ledHole": {
+        "signboardduo.ledHole": {
           "default": 38,
           "description": "%config.ledHole.description%",
           "maximum": 70,
           "minimum": 10,
           "type": "number"
         },
-        "signboardDuo.ledPitch": {
+        "signboardduo.ledPitch": {
           "default": 3,
           "description": "%config.ledPitch.description%",
           "maximum": 8,
           "minimum": 2,
           "type": "number"
         },
-        "signboardDuo.mode": {
+        "signboardduo.mode": {
           "default": "flap",
           "description": "%config.mode.description%",
           "enum": [
@@ -364,19 +364,19 @@
             "%config.mode.stock%"
           ]
         },
-        "signboardDuo.pollMinutes": {
+        "signboardduo.pollMinutes": {
           "default": 15,
           "description": "%config.pollMinutes.description%",
           "maximum": 180,
           "minimum": 5,
           "type": "number"
         },
-        "signboardDuo.scrollLongText": {
+        "signboardduo.scrollLongText": {
           "default": true,
           "description": "%config.scrollLongText.description%",
           "type": "boolean"
         },
-        "signboardDuo.showRecoveryRows": {
+        "signboardduo.showRecoveryRows": {
           "default": true,
           "description": "%config.showRecoveryRows.description%",
           "type": "boolean"
@@ -387,80 +387,80 @@
     "menus": {
       "commandPalette": [
         {
-          "command": "signboardDuo.cycleModeFlap",
+          "command": "signboardduo.cycleModeFlap",
           "when": "never"
         },
         {
-          "command": "signboardDuo.cycleModeLed",
+          "command": "signboardduo.cycleModeLed",
           "when": "never"
         },
         {
-          "command": "signboardDuo.cycleModeStock",
+          "command": "signboardduo.cycleModeStock",
           "when": "never"
         },
         {
-          "command": "signboardDuo.startRotation",
-          "when": "!signboardDuo.rotating"
+          "command": "signboardduo.startRotation",
+          "when": "!signboardduo.rotating"
         },
         {
-          "command": "signboardDuo.stopRotation",
-          "when": "signboardDuo.rotating"
+          "command": "signboardduo.stopRotation",
+          "when": "signboardduo.rotating"
         }
       ],
       "view/title": [
         {
-          "command": "signboardDuo.prevPlatform",
-          "when": "view == signboardDuo.board",
+          "command": "signboardduo.prevPlatform",
+          "when": "view == signboardduo.board",
           "group": "navigation@6"
         },
         {
-          "command": "signboardDuo.startRotation",
-          "when": "view == signboardDuo.board && !signboardDuo.rotating",
+          "command": "signboardduo.startRotation",
+          "when": "view == signboardduo.board && !signboardduo.rotating",
           "group": "navigation@5"
         },
         {
-          "command": "signboardDuo.stopRotation",
-          "when": "view == signboardDuo.board && signboardDuo.rotating",
+          "command": "signboardduo.stopRotation",
+          "when": "view == signboardduo.board && signboardduo.rotating",
           "group": "navigation@5"
         },
         {
-          "command": "signboardDuo.nextPlatform",
-          "when": "view == signboardDuo.board",
+          "command": "signboardduo.nextPlatform",
+          "when": "view == signboardduo.board",
           "group": "navigation@7"
         },
         {
-          "command": "signboardDuo.refresh",
-          "when": "view == signboardDuo.board",
+          "command": "signboardduo.refresh",
+          "when": "view == signboardduo.board",
           "group": "navigation@8"
         },
         {
-          "command": "signboardDuo.cycleTheme",
-          "when": "view == signboardDuo.board",
+          "command": "signboardduo.cycleTheme",
+          "when": "view == signboardduo.board",
           "group": "navigation@3"
         },
         {
-          "command": "signboardDuo.cycleModeFlap",
-          "when": "view == signboardDuo.board && signboardDuo.isFlap",
+          "command": "signboardduo.cycleModeFlap",
+          "when": "view == signboardduo.board && signboardduo.isFlap",
           "group": "navigation@4"
         },
         {
-          "command": "signboardDuo.cycleModeLed",
-          "when": "view == signboardDuo.board && signboardDuo.isLed",
+          "command": "signboardduo.cycleModeLed",
+          "when": "view == signboardduo.board && signboardduo.isLed",
           "group": "navigation@4"
         },
         {
-          "command": "signboardDuo.cycleModeStock",
-          "when": "view == signboardDuo.board && signboardDuo.isStock",
+          "command": "signboardduo.cycleModeStock",
+          "when": "view == signboardduo.board && signboardduo.isStock",
           "group": "navigation@4"
         },
         {
-          "command": "signboardDuo.addCiPlatform",
-          "when": "view == signboardDuo.board",
+          "command": "signboardduo.addCiPlatform",
+          "when": "view == signboardduo.board",
           "group": "navigation@1"
         },
         {
-          "command": "signboardDuo.editInterests",
-          "when": "view == signboardDuo.board && signboardDuo.hasCurrentFeed",
+          "command": "signboardduo.editInterests",
+          "when": "view == signboardduo.board && signboardduo.hasCurrentFeed",
           "group": "navigation@2"
         }
       ]
@@ -468,7 +468,7 @@
     "views": {
       "explorer": [
         {
-          "id": "signboardDuo.board",
+          "id": "signboardduo.board",
           "name": "%view.name%",
           "type": "webview"
         }
@@ -499,5 +499,5 @@
     "check-readme-anchors": "node scripts/check-readme-anchors.js",
     "lint": "npm run check-readme-anchors"
   },
-  "version": "1.19.3"
+  "version": "1.20.0"
 }
