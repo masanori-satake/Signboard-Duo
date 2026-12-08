@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.19.2] - 2026-12-08
+
+### English
+
+- Series-consistency cleanup (no behaviour change): CHANGELOG entries now use the series standard form (`### English` followed by `### 日本語`), recorded in AGENTS.md. Added `scripts/update-version.js` (used for this version bump; it generates the standard CHANGELOG form) and `scripts/check-readme-anchors.js`, wired into `npm run lint`. The icon is already 512px, and the Restricted Mode declaration and `engines` (`^1.90.0`) already match the series standard.
+
+### 日本語
+
+- シリーズ不統一の是正です（挙動は不変）。CHANGELOG の新規エントリをシリーズ標準形（`### English` → `### 日本語`）に統一し、AGENTS.md に規約を明記しました。`scripts/update-version.js` を追加して今回の版上げに使い（生成する CHANGELOG 雛形も標準形です）、`scripts/check-readme-anchors.js` を `npm run lint` に配線しました。アイコンは既に512pxで、制限モードの宣言と `engines`（`^1.90.0`）も既にシリーズ標準どおりです。
+
 ## [1.19.1] - 2026-12-08
 
 ### Changed
