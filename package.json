@@ -411,47 +411,47 @@
         {
           "command": "signboardDuo.prevPlatform",
           "when": "view == signboardDuo.board",
-          "group": "navigation@3"
+          "group": "navigation@6"
         },
         {
           "command": "signboardDuo.startRotation",
           "when": "view == signboardDuo.board && !signboardDuo.rotating",
-          "group": "navigation@4"
+          "group": "navigation@5"
         },
         {
           "command": "signboardDuo.stopRotation",
           "when": "view == signboardDuo.board && signboardDuo.rotating",
-          "group": "navigation@4"
+          "group": "navigation@5"
         },
         {
           "command": "signboardDuo.nextPlatform",
           "when": "view == signboardDuo.board",
-          "group": "navigation@5"
+          "group": "navigation@7"
         },
         {
           "command": "signboardDuo.refresh",
           "when": "view == signboardDuo.board",
-          "group": "navigation@6"
+          "group": "navigation@8"
         },
         {
           "command": "signboardDuo.cycleTheme",
           "when": "view == signboardDuo.board",
-          "group": "navigation@7"
+          "group": "navigation@3"
         },
         {
           "command": "signboardDuo.cycleModeFlap",
           "when": "view == signboardDuo.board && signboardDuo.isFlap",
-          "group": "navigation@8"
+          "group": "navigation@4"
         },
         {
           "command": "signboardDuo.cycleModeLed",
           "when": "view == signboardDuo.board && signboardDuo.isLed",
-          "group": "navigation@8"
+          "group": "navigation@4"
         },
         {
           "command": "signboardDuo.cycleModeStock",
           "when": "view == signboardDuo.board && signboardDuo.isStock",
-          "group": "navigation@8"
+          "group": "navigation@4"
         },
         {
           "command": "signboardDuo.addCiPlatform",
@@ -499,5 +499,5 @@
     "check-readme-anchors": "node scripts/check-readme-anchors.js",
     "lint": "npm run check-readme-anchors"
   },
-  "version": "1.19.2"
+  "version": "1.19.3"
 }
