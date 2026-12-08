@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.19.1] - 2026-12-08
+
+### Changed
+
+- Removed the "Current version" line from the README (both English and Japanese); the version badge at the top remains the single version mention. Added Marketplace keywords (`rss`, `atom`, `feed reader`, `github actions`, `bamboo`, `ci`, `split-flap`, `ambient`) to `package.json` so the extension is easier to find by what it shows. No behaviour change.
+
+### 日本語
+
+- README の「現在のバージョン」行を英語・日本語とも削除しました。版数の表示は冒頭のバッヂに一本化します。あわせて `package.json` に Marketplace 用のキーワード（`rss`、`atom`、`feed reader`、`github actions`、`bamboo`、`ci`、`split-flap`、`ambient`）を追加し、表示する内容から見つけやすくしました。動作に変更はありません。
+
 ## [1.19.0] - 2026-11-24
 
 ### Added

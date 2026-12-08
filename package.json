@@ -31,6 +31,16 @@
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "rss",
+    "atom",
+    "feed reader",
+    "github actions",
+    "bamboo",
+    "ci",
+    "split-flap",
+    "ambient"
+  ],
   "contributes": {
     "commands": [
       {
@@ -486,5 +496,5 @@
     "check-version": "node scripts/check-version.js",
     "check-version-bump": "node scripts/check-version.js --check-bump"
   },
-  "version": "1.19.0"
+  "version": "1.19.1"
 }
