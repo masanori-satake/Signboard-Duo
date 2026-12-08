@@ -17,9 +17,9 @@ const bamboo = require('./bamboo');
 const github = require('./github');
 const wizard = require('./wizard');
 
-const CONFIG_NS = 'signboardDuo';
+const CONFIG_NS = 'signboardduo';
 const JA = (vscode.env.language || '').toLowerCase().startsWith('ja');
-const STATE_KEY = 'signboardDuo.state.v1';
+const STATE_KEY = 'signboardduo.state.v1';
 const MAX_REDIRECTS = 5;
 const FETCH_DEADLINE_MS = 30000;
 const ADAPTER_MAX_BODY_BYTES = 8 * 1024 * 1024; // REST adapter JSON; RSS keeps net.js's 1 MB cap
@@ -573,7 +573,7 @@ class FeedEngine {
       JA ? `Signboard-Duo: フィード "${rec.id}" にはトークンが必要です。` : `Signboard-Duo: feed "${rec.id}" needs a token.`,
       setLabel
     ).then((pick) => {
-      if (pick === setLabel) vscode.commands.executeCommand('signboardDuo.setToken', rec.id);
+      if (pick === setLabel) vscode.commands.executeCommand('signboardduo.setToken', rec.id);
     });
   }
 
@@ -660,7 +660,7 @@ class BoardProvider {
 
   syncCurrentContext() {
     const f = this.currentFeed();
-    vscode.commands.executeCommand('setContext', 'signboardDuo.hasCurrentFeed', !!f);
+    vscode.commands.executeCommand('setContext', 'signboardduo.hasCurrentFeed', !!f);
   }
 
   cycleMode() {
@@ -690,7 +690,7 @@ class BoardProvider {
      visits only the feeds that opted in (feed.rotate). */
   setRotating(v) {
     this.rotating = !!v;
-    vscode.commands.executeCommand('setContext', 'signboardDuo.rotating', this.rotating);
+    vscode.commands.executeCommand('setContext', 'signboardduo.rotating', this.rotating);
     if (this.view) this.view.webview.postMessage({ type: 'rotate', rotating: this.rotating });
     this.push(true);
   }
@@ -849,9 +849,9 @@ ${autoScript}${ledScript}<script nonce="${nonce}" src="${js}"></script>
 
 function syncModeContext(effectiveMode) {
   const mode = effectiveMode || vscode.workspace.getConfiguration(CONFIG_NS).get('mode', 'flap');
-  vscode.commands.executeCommand('setContext', 'signboardDuo.isLed', mode === 'led');
-  vscode.commands.executeCommand('setContext', 'signboardDuo.isFlap', mode === 'flap');
-  vscode.commands.executeCommand('setContext', 'signboardDuo.isStock', mode === 'stock');
+  vscode.commands.executeCommand('setContext', 'signboardduo.isLed', mode === 'led');
+  vscode.commands.executeCommand('setContext', 'signboardduo.isFlap', mode === 'flap');
+  vscode.commands.executeCommand('setContext', 'signboardduo.isStock', mode === 'stock');
 }
 
 async function setMode(next) {
@@ -867,8 +867,8 @@ async function pickAuthFeed(engine, presetId) {
   const candidates = engine.feeds.filter((f) => f.auth && f.auth.type && f.auth.type !== 'none');
   if (!candidates.length) {
     vscode.window.showInformationMessage(JA
-      ? 'Signboard-Duo: 認証方式が設定されたフィードがありません。先に signboardDuo.feeds 設定で "auth" を設定してください。'
-      : 'Signboard-Duo: no feed has an auth type configured. Set "auth" in the signboardDuo.feeds setting first.');
+      ? 'Signboard-Duo: 認証方式が設定されたフィードがありません。先に signboardduo.feeds 設定で "auth" を設定してください。'
+      : 'Signboard-Duo: no feed has an auth type configured. Set "auth" in the signboardduo.feeds setting first.');
     return null;
   }
   const pick = await vscode.window.showQuickPick(
@@ -1371,7 +1371,7 @@ function openSetupPanel(engine, tokens, context, editFeed) {
   if (setupPanel) { setupPanel.dispose(); setupPanel = null; }
   setupEditFeed = editFeed || null;
   const panel = vscode.window.createWebviewPanel(
-    'signboardDuoSetup',
+    'signboardduoSetup',
     editFeed
       ? (JA ? 'Signboard-Duo: フィードを編集' : 'Signboard-Duo: Edit Feed')
       : (JA ? 'Signboard-Duo: フィードを追加' : 'Signboard-Duo: Add Feed'),
@@ -1415,23 +1415,23 @@ function activate(context) {
   provider = new BoardProvider(context, engine);
   provider.onRendererChange = syncModeContext;
   context.subscriptions.push(
-    vscode.window.registerWebviewViewProvider('signboardDuo.board', provider, {
+    vscode.window.registerWebviewViewProvider('signboardduo.board', provider, {
       webviewOptions: { retainContextWhenHidden: true },
     }),
-    vscode.commands.registerCommand('signboardDuo.showLed', () => setMode('led')),
-    vscode.commands.registerCommand('signboardDuo.showFlap', () => setMode('flap')),
-    vscode.commands.registerCommand('signboardDuo.showStock', () => setMode('stock')),
-    vscode.commands.registerCommand('signboardDuo.refresh', async () => { await engine.refreshAll(); }),
-    vscode.commands.registerCommand('signboardDuo.prevPlatform', () => provider.navPlatform(-1)),
-    vscode.commands.registerCommand('signboardDuo.nextPlatform', () => provider.navPlatform(1)),
-    vscode.commands.registerCommand('signboardDuo.cycleTheme', () => provider.cycleTheme()),
-    vscode.commands.registerCommand('signboardDuo.cycleMode', () => provider.cycleMode()),
-    vscode.commands.registerCommand('signboardDuo.cycleModeFlap', () => provider.cycleMode()),
-    vscode.commands.registerCommand('signboardDuo.cycleModeLed', () => provider.cycleMode()),
-    vscode.commands.registerCommand('signboardDuo.cycleModeStock', () => provider.cycleMode()),
-    vscode.commands.registerCommand('signboardDuo.startRotation', () => provider.setRotating(true)),
-    vscode.commands.registerCommand('signboardDuo.stopRotation', () => provider.setRotating(false)),
-    vscode.commands.registerCommand('signboardDuo.setToken', async (presetId) => {
+    vscode.commands.registerCommand('signboardduo.showLed', () => setMode('led')),
+    vscode.commands.registerCommand('signboardduo.showFlap', () => setMode('flap')),
+    vscode.commands.registerCommand('signboardduo.showStock', () => setMode('stock')),
+    vscode.commands.registerCommand('signboardduo.refresh', async () => { await engine.refreshAll(); }),
+    vscode.commands.registerCommand('signboardduo.prevPlatform', () => provider.navPlatform(-1)),
+    vscode.commands.registerCommand('signboardduo.nextPlatform', () => provider.navPlatform(1)),
+    vscode.commands.registerCommand('signboardduo.cycleTheme', () => provider.cycleTheme()),
+    vscode.commands.registerCommand('signboardduo.cycleMode', () => provider.cycleMode()),
+    vscode.commands.registerCommand('signboardduo.cycleModeFlap', () => provider.cycleMode()),
+    vscode.commands.registerCommand('signboardduo.cycleModeLed', () => provider.cycleMode()),
+    vscode.commands.registerCommand('signboardduo.cycleModeStock', () => provider.cycleMode()),
+    vscode.commands.registerCommand('signboardduo.startRotation', () => provider.setRotating(true)),
+    vscode.commands.registerCommand('signboardduo.stopRotation', () => provider.setRotating(false)),
+    vscode.commands.registerCommand('signboardduo.setToken', async (presetId) => {
       const rec = await pickAuthFeed(engine, presetId);
       if (!rec) return;
       const value = await vscode.window.showInputBox({
@@ -1447,7 +1447,7 @@ function activate(context) {
         provider.push(true);
       }
     }),
-    vscode.commands.registerCommand('signboardDuo.deleteToken', async () => {
+    vscode.commands.registerCommand('signboardduo.deleteToken', async () => {
       const configuredIds = engine.feeds.map((f) => f.id);
       const index = await tokens.adopt(configuredIds);
       const items = [];
@@ -1483,7 +1483,7 @@ function activate(context) {
         ? `Signboard-Duo: フィード "${id}" のトークンを削除しました。`
         : `Signboard-Duo: token for "${id}" deleted.`);
     }),
-    vscode.commands.registerCommand('signboardDuo.listTokens', async () => {
+    vscode.commands.registerCommand('signboardduo.listTokens', async () => {
       const configuredIds = engine.feeds.map((f) => f.id);
       const index = await tokens.adopt(configuredIds);
       if (!index.length) {
@@ -1498,7 +1498,7 @@ function activate(context) {
         ? 'Signboard-Duo: トークン保存済みのフィード: '
         : 'Signboard-Duo: feeds with a stored token: ') + lines.join(', '));
     }),
-    vscode.commands.registerCommand('signboardDuo.deleteOrphanTokens', async () => {
+    vscode.commands.registerCommand('signboardduo.deleteOrphanTokens', async () => {
       const configuredIds = engine.feeds.map((f) => f.id);
       const index = await tokens.adopt(configuredIds);
       const orphans = orphanIds(index, configuredIds);
@@ -1521,7 +1521,7 @@ function activate(context) {
         ? 'Signboard-Duo: 紐づいていないトークンを削除しました。'
         : 'Signboard-Duo: unlinked token(s) deleted.');
     }),
-    vscode.commands.registerCommand('signboardDuo.deleteAllTokens', async () => {
+    vscode.commands.registerCommand('signboardduo.deleteAllTokens', async () => {
       const index = await tokens.adopt(engine.feeds.map((f) => f.id));
       if (!index.length) {
         vscode.window.showInformationMessage(JA
@@ -1542,16 +1542,16 @@ function activate(context) {
         ? 'Signboard-Duo: すべてのトークンを削除しました。'
         : 'Signboard-Duo: all tokens deleted.');
     }),
-    vscode.commands.registerCommand('signboardDuo.addCiPlatform', () => openSetupPanel(engine, tokens, context)),
-    vscode.commands.registerCommand('signboardDuo.editInterests', () => runEditFeed(engine, tokens, context, provider)),
+    vscode.commands.registerCommand('signboardduo.addCiPlatform', () => openSetupPanel(engine, tokens, context)),
+    vscode.commands.registerCommand('signboardduo.editInterests', () => runEditFeed(engine, tokens, context, provider)),
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration(`${CONFIG_NS}.mode`)) syncModeContext();
     }),
     { dispose: () => engine.dispose() }
   );
   syncModeContext();
-  vscode.commands.executeCommand('setContext', 'signboardDuo.rotating', true);
-  vscode.commands.executeCommand('setContext', 'signboardDuo.hasCurrentFeed', false);
+  vscode.commands.executeCommand('setContext', 'signboardduo.rotating', true);
+  vscode.commands.executeCommand('setContext', 'signboardduo.hasCurrentFeed', false);
   engine.start();
 }
 
