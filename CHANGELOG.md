@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.20.1] - 2026-12-28
+
+### English
+
+- CI only: skip the `check-version` pre-commit hook on pre-commit.ci, where the base branch cannot be resolved, and fixed existing markdownlint blank-line errors in the README. No runtime behaviour change.
+
+### 日本語
+
+- CIのみの変更です。基準ブランチを解決できない pre-commit.ci 上で `check-version` フックをスキップし、READMEの既存markdownlint空行エラーを直しました。実行時の挙動に変更はありません。
+
 ## [1.20.0] - 2026-12-08
 
 ### English
