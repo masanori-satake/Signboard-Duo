@@ -1,6 +1,6 @@
 # Signboard-Duo
 
-[![Version](https://img.shields.io/badge/version-v1.20.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.20.1-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.signboard-duo.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.signboard-duo)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/signboard-duo?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/signboard-duo)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/Signboard-Duo)](https://github.com/masanori-satake/Signboard-Duo/releases)
@@ -257,7 +257,6 @@ Feed kinds:
 | `stock` | Quote JSON in the CNBC shape | The platform renders as securities-style panels on the stock board instead of flap/LED rows |
 
 Proxy: Duo reads VS Code's built-in `http.proxy`, `http.noProxy` and `http.proxyStrictSSL` settings (the `HTTPS_PROXY` / `NO_PROXY` environment variables are the fallback), so a proxy you already configured for VS Code applies to feeds as well. If a feed cannot be reached, see [Troubleshooting](#en-troubleshooting).
-
 
 #### Authenticated feeds
 
@@ -684,7 +683,6 @@ VSCodium、Gitpod、Eclipse Theia など、Open VSX を使う環境向けです�
 | `stock` | CNBC 形式の相場 JSON | フラップ/LED の行ではなく、株価ボードの証券風パネルとして表示される |
 
 プロキシ： Duo は VS Code 本体の `http.proxy`、`http.noProxy`、`http.proxyStrictSSL` 設定を読みます（環境変数 `HTTPS_PROXY` / `NO_PROXY` は予備）。VS Code 用に設定済みのプロキシがそのままフィードにも効きます。フィードに届かないときは[トラブルシュート](#ja-troubleshooting)を見てください。
-
 
 #### 認証フィード
 

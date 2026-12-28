@@ -499,5 +499,5 @@
     "check-readme-anchors": "node scripts/check-readme-anchors.js",
     "lint": "npm run check-readme-anchors"
   },
-  "version": "1.20.0"
+  "version": "1.20.1"
 }
